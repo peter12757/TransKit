@@ -180,7 +180,7 @@ private fun ConnectionPanel(
                     text = "蓝牙",
                     icon = painterResource(R.drawable.ic_bluetooth),
                     selected = uiState.activeConnectionType == com.example.flashshare.ui.ConnectionType.Bluetooth,
-                    onClick = { onSwitchConnectionType(com.example.flashshare.ui.ConnectionType.Bluetooth) }
+                    onClick = { onSwitchConnectionType(com. example.flashshare.ui.ConnectionType.Bluetooth) }
                 )
                 TabButton(
                     text = "WiFi",
