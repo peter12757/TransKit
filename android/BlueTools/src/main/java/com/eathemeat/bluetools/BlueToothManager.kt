@@ -65,6 +65,7 @@ object BlueToothManager {
     }
 
 
+    @Suppress("DEPRECATION")
     fun enableBluetooth(enable:Boolean): Boolean {
         if (enable) {
             // For applications targeting Build.VERSION_CODES.TIRAMISU or above, this API will always fail and return false
