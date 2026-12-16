@@ -39,7 +39,7 @@ fun MainScreen (modifier: Modifier = Modifier, viewModel: MainViewModel = viewMo
         // 1. 页面内容区域：占据剩余全部空间
         NavHost(
             navController = navController,
-            startDestination = "home",
+            startDestination = "transmit",
             modifier = Modifier.weight(1f) // 核心：填充剩余空间
         ) {
             composable("transmit") { TransmitScreen() }
