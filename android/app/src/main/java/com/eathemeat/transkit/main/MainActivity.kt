@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.eathemeat.transkit.main.ui.screen.MainScreen
 import com.eathemeat.transkit.main.ui.theme.TransApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,9 +21,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    TransKitListScreen() {
-                        it.transferto(this@MainActivity)
-                    }
+                    MainScreen()
                 }
             }
         }
