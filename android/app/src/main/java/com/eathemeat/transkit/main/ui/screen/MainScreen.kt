@@ -2,6 +2,7 @@ package com.eathemeat.transkit.main.ui.screen
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -10,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -48,6 +50,7 @@ fun MainScreen (modifier: Modifier = Modifier, viewModel: MainViewModel = viewMo
         }
 
         // 2. 底部导航栏：固定在底部
+
         BottomNavigationBar(navController = navController)
     }
 
@@ -69,6 +72,7 @@ fun BottomNavigationBar(navController: NavHostController) {
 
         items.forEach { (route, icon, title) ->
             NavigationBarItem(
+                modifier = Modifier.padding(top = 10.dp, bottom = 10.dp),
                 icon = { Icon(icon, contentDescription = title) },
                 label = { Text(title) },
                 selected = currentRoute == route,
@@ -88,7 +92,7 @@ fun BottomNavigationBar(navController: NavHostController) {
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, widthDp = 360, heightDp = 640)
 @Composable
 fun MainScreenPreview() {
     TransApplicationTheme {

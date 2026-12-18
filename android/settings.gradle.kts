@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 rootProject.name = "TransApplication"
 include(":app")
 include(":BlueTools")
+include(":Base")
