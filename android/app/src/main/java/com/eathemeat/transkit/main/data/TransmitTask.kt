@@ -9,8 +9,8 @@ class TransmitTask {
     enum class TransmitType {
         WIFI,
         BLUEWTOOTH,
-        REDRAY,
-        CELLULAR, //蜂窝网络
+        Infrared,
+        MobileData, //蜂窝网络
     }
 
     var transmitType: TransmitType = TransmitType.WIFI
