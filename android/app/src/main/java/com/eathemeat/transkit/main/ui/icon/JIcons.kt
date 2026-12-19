@@ -7,4 +7,6 @@ package com.eathemeat.transkit.main.ui.icon
 object JIcons {
 
     object NAVIGATIOPN
+
+    object COMMON
 }

@@ -6,4 +6,18 @@ package com.eathemeat.transkit.main.data
  */
 class TransmitTask {
 
+    enum class TransmitType {
+        WIFI,BLUEWTOOTH,REDRAY,CELLULAR,
+    }
+
+    var transmitType:TransmitType = TransmitType.WIFI
+
+    var filePath:String=""
+
+    var progress:Long=0
+
+    var speed:Long=0
+
+
+
 }
