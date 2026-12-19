@@ -54,6 +54,7 @@ fun TransmitScreen(modifier: Modifier = Modifier, viewModel: MainViewModel = vie
         }
     }
 
+
 }
 
 @Composable
@@ -72,12 +73,12 @@ fun TransmitItemScreen(modifier: Modifier = Modifier, item: TransmitTask) {
             })
             .background(
                 color = bakColor.copy(alpha = 0.3f), // 半透明白色
-                shape = RoundedCornerShape(24.dp)
+                shape = RoundedCornerShape(10.dp)
             )
             .border( // 可选：添加微弱的半透明边框增强质感
                 width = 1.dp,
                 color = bakColor.copy(alpha = 0.3f),
-                shape = RoundedCornerShape(24.dp)
+                shape = RoundedCornerShape(10.dp)
             )
     ) {
         Column(modifier = modifier
@@ -101,12 +102,12 @@ fun TransmitItemAdd(modifier: Modifier = Modifier) {
             })
             .background(
                 color = Color.White.copy(alpha = 0.3f), // 半透明白色
-                shape = RoundedCornerShape(24.dp)
+                shape = RoundedCornerShape(10.dp)
             )
             .border( // 可选：添加微弱的半透明边框增强质感
                 width = 1.dp,
                 color = Color.White.copy(alpha = 0.3f),
-                shape = RoundedCornerShape(24.dp)
+                shape = RoundedCornerShape(10.dp)
             ), contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -121,10 +122,25 @@ fun TransmitItemAdd(modifier: Modifier = Modifier) {
     }
 }
 
+@Preview(showBackground = true, widthDp = 360, heightDp = 120)
+@Composable
+fun TransmitItemScreenPreview() {
+    TransApplicationTheme {
+        TransmitItemScreen(item = TransmitTask().apply {
+            transmitType = TransmitTask.TransmitType.WIFI
+            filePath = "/asdajhgsd/sdgd"
+            progress=10
+            speed = 566
+        })
+    }
+}
+
+
+
 @Preview(showBackground = true, widthDp = 360, heightDp = 640)
 @Composable
 fun TransmitScreenPreview() {
     TransApplicationTheme {
-        TransmitScreen(viewModel = viewModel())
+        TransmitScreen()
     }
 }
