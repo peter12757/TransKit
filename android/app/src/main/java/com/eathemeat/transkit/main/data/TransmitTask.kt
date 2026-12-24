@@ -17,9 +17,17 @@ class TransmitTask {
 
     var filePath: String = ""
 
-    var progress: Long = 0
+    var progress: Float = 0f
 
     var speed: Long = 0
 
+
+    fun speedStr() :String{
+        return "speed:$speed"
+    }
+
+    fun progressStr() : String{
+        return "${progress*100}%"
+    }
 
 }

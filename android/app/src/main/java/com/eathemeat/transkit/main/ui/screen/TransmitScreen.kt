@@ -4,8 +4,11 @@ import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,12 +18,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -29,8 +36,10 @@ import com.eathemeat.transkit.main.MainViewModel
 import com.eathemeat.transkit.main.data.TransmitTask
 import com.eathemeat.transkit.main.ui.icon.Add
 import com.eathemeat.transkit.main.ui.icon.JIcons
+import com.eathemeat.transkit.main.ui.icon.bluetooth
 import com.eathemeat.transkit.main.ui.theme.TransApplicationTheme
 import com.eathemeat.transkit.main.ui.theme.dashBorder
+import com.example.test.more_vert
 
 /**
  * author: PeterX
@@ -66,7 +75,6 @@ fun TransmitItemScreen(modifier: Modifier = Modifier, item: TransmitTask) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(5.dp)
             .fillMaxHeight(0.2f)
             .clickable(enabled = true, onClick = {
                 Log.d("TransmitScreen", "TransmitScreen: add task")
@@ -82,9 +90,33 @@ fun TransmitItemScreen(modifier: Modifier = Modifier, item: TransmitTask) {
             )
     ) {
         Column(modifier = modifier
-            .fillMaxSize()
-            .padding(5.dp)) {
-            Text(text = item.filePath)
+            .fillMaxSize()) {
+            Spacer(modifier = Modifier.weight(1f))
+            Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.2f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                Spacer(modifier = Modifier.fillMaxWidth(0.03f))
+                Icon(imageVector = JIcons.COMMON.bluetooth, contentDescription = "bluetooth",modifier = Modifier.fillMaxHeight())
+                Text(text = item.filePath, style = MaterialTheme.typography.titleMedium,modifier = Modifier.fillMaxHeight(), textAlign = TextAlign.Center)
+                Spacer(modifier = Modifier.weight(1f))
+                Icon(imageVector = JIcons.COMMON.more_vert, contentDescription = "more",modifier = Modifier.fillMaxHeight())
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.2f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Start) {
+                Spacer(modifier = Modifier.fillMaxWidth(0.03f))
+                LinearProgressIndicator(
+                    progress = { item.progress },
+                    modifier = Modifier.fillMaxWidth(0.8f).height(10.dp)
+                )
+                Spacer(modifier = Modifier.fillMaxWidth(0.05f))
+                Text(text = item.progressStr(), style = MaterialTheme.typography.titleMedium,modifier = Modifier.fillMaxHeight(), textAlign = TextAlign.Center)
+            }
+
+            Spacer(modifier = Modifier.weight(1f))
+            Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.3f), verticalAlignment = Alignment.CenterVertically) {
+                Spacer(modifier = Modifier.fillMaxWidth(0.03f))
+                Text(text = item.speedStr(), style = MaterialTheme.typography.titleMedium,modifier = Modifier.fillMaxHeight(), textAlign = TextAlign.Center)
+            }
+            Spacer(modifier = Modifier.weight(1f))
+
         }
 
     }
@@ -129,7 +161,7 @@ fun TransmitItemScreenPreview() {
         TransmitItemScreen(item = TransmitTask().apply {
             transmitType = TransmitTask.TransmitType.WIFI
             filePath = "/asdajhgsd/sdgd"
-            progress=10
+            progress=0.65f
             speed = 566
         })
     }

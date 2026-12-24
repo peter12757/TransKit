@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
 @Suppress("CheckReturnValue")
-public val bluetooth: ImageVector
+public val JIcons.COMMON.bluetooth: ImageVector
     get() {
         if (_bluetooth != null) {
             return _bluetooth!!
