@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.eathemeat.transkit"
-    compileSdk=libs.versions.compileSdk.get().toInt()
+    compileSdk= libs.versions.compileSdk.get().toInt()
 
     defaultConfig {
         applicationId = "com.eathemeat.transkit"
@@ -41,6 +41,7 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    compileSdkMinor = 2
 }
 
 dependencies {

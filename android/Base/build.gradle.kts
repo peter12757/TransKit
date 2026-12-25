@@ -5,7 +5,7 @@ plugins {
 android {
     namespace = "com.eathemeat.base"
     compileSdk {
-        version = release(34)
+        compileSdk=libs.versions.compileSdk.get().toInt()
     }
 
     defaultConfig {
